@@ -11,7 +11,6 @@ import {
   Cpu,
   Factory,
   Globe2,
-  Layers3,
   RadioTower,
   ShieldCheck,
   Truck,
@@ -22,23 +21,23 @@ import { siteConfig } from '@/lib/site';
 const challenges = [
   {
     number: '01',
-    title: 'Fragmented operations',
+    title: 'Disconnected ICT environments',
     description:
-      'Asset, fleet and operational data sit across disconnected tools. Teams spend time reconciling information instead of acting on it.',
+      'Business applications, devices and data often operate in silos. Integration gaps make it harder to build a reliable view of performance.',
     icon: Boxes,
   },
   {
     number: '02',
-    title: 'Limited real-time visibility',
+    title: 'Systems that do not work together',
     description:
-      'When people cannot see where assets are or what is changing, small exceptions can become expensive operational problems.',
+      'Legacy platforms, new technologies and field operations need to exchange information securely and consistently.',
     icon: RadioTower,
   },
   {
     number: '03',
-    title: 'Reactive decisions',
+    title: 'Technology without operational context',
     description:
-      'Without a reliable view of operational patterns, teams often respond after delays, losses and disruptions have already occurred.',
+      'Digital tools create value when they are designed around the workflows, constraints and decisions of the people using them.',
     icon: Activity,
   },
 ];
@@ -48,21 +47,21 @@ const layers = [
     number: '01',
     title: 'Connect',
     description:
-      'Bring together device telemetry, location data, operational records and external information through practical integrations.',
+      'Connect business applications, devices, data sources and digital infrastructure through fit-for-purpose integration.',
     icon: RadioTower,
   },
   {
     number: '02',
     title: 'Understand',
     description:
-      'Turn connected data into a usable operational picture with analytics, anomaly detection and decision support.',
+      'Develop and configure software, dashboards and data services that make information easier to use.',
     icon: Cpu,
   },
   {
     number: '03',
     title: 'Act',
     description:
-      'Put intelligence to work through alerts, workflows, reporting and tools that help teams respond with clarity.',
+      'Support implementation with useful workflows, reporting, alerts and technology that fits how teams work.',
     icon: Workflow,
   },
 ];
@@ -128,13 +127,13 @@ export default function Home() {
       <main>
         <section id="problem" className="section-shell py-24 md:py-32">
           <div className="section-heading">
-            <p className="eyebrow">The operational challenge</p>
+            <p className="eyebrow">The ICT challenge</p>
             <h2 className="section-title">
-              Complex industries need <span className="text-blue-300">connected intelligence.</span>
+              Industry needs ICT that <span className="text-blue-300">connects the whole operation.</span>
             </h2>
             <p className="section-copy">
-              Assets move across sites, roads and borders. Yet the information used to manage them is
-              often scattered across separate systems, teams and service providers.
+              Organisations need more than standalone software. They need dependable ICT foundations, connected applications and
+              information systems designed around the realities of their industries.
             </p>
           </div>
 
@@ -158,11 +157,11 @@ export default function Home() {
         <section id="network" className="border-y border-white/[0.07] bg-[#0b1521] py-24 md:py-32">
           <div className="section-shell">
             <div className="section-heading">
-              <p className="eyebrow">The Axulo intelligence network</p>
-              <h2 className="section-title">One connected view. <span className="text-blue-300">Three working layers.</span></h2>
+              <p className="eyebrow">Our ICT approach</p>
+              <h2 className="section-title">From technology foundations to <span className="text-blue-300">operational outcomes.</span></h2>
               <p className="section-copy">
-                Axulo develops connected systems that move information from source data to operational
-                understanding and practical action.
+                Axulo's core business is ICT: developing software, integrating systems and applying data technologies to solve
+                specific business and operational challenges.
               </p>
             </div>
 
@@ -193,11 +192,10 @@ export default function Home() {
 
         <section id="capabilities" className="section-shell py-24 md:py-32">
           <div className="section-heading">
-            <p className="eyebrow">Where we are building</p>
-            <h2 className="section-title">Technology shaped around <span className="text-blue-300">real-world industries.</span></h2>
+            <p className="eyebrow">Industry applications</p>
+            <h2 className="section-title">ICT capabilities applied to <span className="text-blue-300">industry-specific challenges.</span></h2>
             <p className="section-copy">
-              Our portfolio applies connected data, intelligent analysis and digital tools to practical
-              challenges across asset-intensive environments.
+              We apply ICT, software and systems integration across sectors where reliable information and connected operations matter.
             </p>
           </div>
 
@@ -226,11 +224,11 @@ export default function Home() {
             <div>
               <p className="eyebrow">The Axulo vision</p>
               <h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl">
-                Make every asset and operation part of a <span className="text-blue-300">more intelligent system.</span>
+                Make technology work together to create <span className="text-blue-300">better-connected organisations.</span>
               </h2>
               <p className="mt-6 max-w-xl text-base leading-8 text-slate-400">
-                We are building practical technology that helps organisations see what is happening,
-                understand what matters and make better-informed decisions across the physical world.
+                We aim to bridge the gap between technology and industry: building and integrating digital systems that help
+                organisations manage information, coordinate work and make informed decisions.
               </p>
               <a href="#connect" className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-blue-200 transition hover:text-white">
                 Build with Axulo <ArrowUpRight className="h-4 w-4" />
@@ -259,17 +257,17 @@ export default function Home() {
         <section id="connect" className="section-shell py-24 md:py-32">
           <div className="mb-14 max-w-2xl">
             <p className="eyebrow">Start a conversation</p>
-            <h2 className="section-title mt-5">Have an operational challenge worth solving?</h2>
+            <h2 className="section-title mt-5">Looking for an ICT partner to solve a business challenge?</h2>
             <p className="section-copy">
-              We are interested in conversations with industry operators, technology partners,
-              infrastructure teams and organisations exploring a pilot or collaboration.
+              Talk to us about software development, ICT systems integration, digital platforms or a technology project
+              tailored to your sector.
             </p>
           </div>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div className="space-y-7">
               <div className="flex gap-4">
                 <div className="icon-tile"><Building2 className="h-5 w-5" /></div>
-                <div><h3 className="font-semibold">Partnerships & pilots</h3><p className="mt-1 text-sm leading-6 text-slate-400">Discuss an operational problem, pilot opportunity or technology collaboration.</p></div>
+                <div><h3 className="font-semibold">Partnerships & pilots</h3><p className="mt-1 text-sm leading-6 text-slate-400">Explore software, ICT integration, digital transformation or a collaborative pilot.</p></div>
               </div>
               <div className="flex gap-4">
                 <div className="icon-tile"><Globe2 className="h-5 w-5" /></div>
@@ -277,7 +275,7 @@ export default function Home() {
               </div>
               <div className="flex gap-4">
                 <div className="icon-tile"><Factory className="h-5 w-5" /></div>
-                <div><h3 className="font-semibold">Industry-led development</h3><p className="mt-1 text-sm leading-6 text-slate-400">We value direct input from the people who operate, maintain and manage assets.</p></div>
+                <div><h3 className="font-semibold">ICT built around industry</h3><p className="mt-1 text-sm leading-6 text-slate-400">We work from real user needs, business processes and sector-specific requirements.</p></div>
               </div>
               <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2 text-sm text-blue-200 hover:text-white">{siteConfig.email}<ArrowUpRight className="h-4 w-4" /></a>
             </div>
@@ -290,7 +288,7 @@ export default function Home() {
         <div className="section-shell flex flex-col gap-10 py-12 md:flex-row md:items-end md:justify-between">
           <div>
             <a href="#top" className="text-lg font-semibold tracking-[0.12em] text-white">AXULO<span className="text-blue-400">.</span></a>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">Intelligence systems connecting assets, people and industries.</p>
+            <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">ICT systems, software and digital intelligence connecting assets, people and industries.</p>
             <p className="mt-4 text-xs text-slate-600">Mahikeng, North West, South Africa</p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
