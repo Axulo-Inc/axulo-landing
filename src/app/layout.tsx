@@ -46,10 +46,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    creator: siteConfig.xHandle,
-    title: `${siteConfig.name} | Production-ready decentralized intelligence`,
+    title: `${siteConfig.name} | ICT Systems, Software & Digital Solutions`,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
   },
 };
 
