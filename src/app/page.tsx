@@ -362,7 +362,8 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
             <a href="#network" className="hover:text-white">Network</a>
-            <a href="#services" className="hover:text-white">ICT Services</a>\n            <a href="#industries" className="hover:text-white">Industries</a>
+            <a href="#services" className="hover:text-white">ICT Services</a>
+            <a href="#industries" className="hover:text-white">Industries</a>
             <a href="#vision" className="hover:text-white">Vision</a>
             <a href="#connect" className="hover:text-white">Connect</a>
             <a href="https://github.com/Axulo-Inc" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
