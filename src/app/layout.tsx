@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'] });
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Production-ready decentralized intelligence`,
+    default: `${siteConfig.name} | ICT systems, software & digital solutions`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -20,14 +20,17 @@ export const metadata: Metadata = {
   },
   keywords: [
     'Axulo',
-    'decentralized intelligence',
-    'AI infrastructure',
-    'secure orchestration',
-    'production AI platform',
+    'ICT systems integration',
+    'software development',
+    'digital platforms',
+    'industry technology solutions',
+    'business technology',
+    'systems integration',
+    'South African ICT company',
   ],
   openGraph: {
     type: 'website',
-    locale: 'en_US',
+    locale: 'en_ZA',
     url: siteConfig.url,
     siteName: siteConfig.name,
     title: `${siteConfig.name} | Production-ready decentralized intelligence`,
