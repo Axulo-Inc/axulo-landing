@@ -7,10 +7,20 @@ type FormState = {
   fullName: string;
   email: string;
   company: string;
+  serviceInterest: string;
+  projectDetails: string;
+};
+
+const initialValues: FormState = {
+  fullName: '',
+  email: '',
+  company: '',
+  serviceInterest: '',
+  projectDetails: '',
 };
 
 export default function LeadCaptureForm() {
-  const [values, setValues] = useState<FormState>({ fullName: '', email: '', company: '' });
+  const [values, setValues] = useState<FormState>(initialValues);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
@@ -37,10 +47,13 @@ export default function LeadCaptureForm() {
 
       setStatus('success');
       setMessage('Your enquiry has been received. The Axulo team will follow up.');
-      setValues({ fullName: '', email: '', company: '' });
+      setValues(initialValues);
 
       const w = window as Window & { gtag?: (...args: unknown[]) => void; hj?: (...args: unknown[]) => void };
-      w.gtag?.('event', 'partnership_enquiry', { event_category: 'conversion', event_label: 'axulo_landing' });
+      w.gtag?.('event', 'partnership_enquiry', {
+        event_category: 'conversion',
+        event_label: values.serviceInterest || 'general_enquiry',
+      });
       w.hj?.('event', 'partnership_enquiry');
     } catch (error) {
       setStatus('error');
@@ -59,15 +72,33 @@ export default function LeadCaptureForm() {
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <label htmlFor="fullName" className="mb-2 block text-xs font-medium text-slate-300">Full name</label>
-          <input id="fullName" name="fullName" type="text" autoComplete="name" value={values.fullName} onChange={(e) => updateField('fullName', e.target.value)} placeholder="Your name" className="form-field" />
+          <input id="fullName" name="fullName" type="text" autoComplete="name" maxLength={120} value={values.fullName} onChange={(e) => updateField('fullName', e.target.value)} placeholder="Your name" className="form-field" />
         </div>
         <div>
           <label htmlFor="email" className="mb-2 block text-xs font-medium text-slate-300">Work email <span className="text-blue-300">*</span></label>
-          <input id="email" name="email" type="email" autoComplete="email" required value={values.email} onChange={(e) => updateField('email', e.target.value)} placeholder="you@company.com" className="form-field" />
+          <input id="email" name="email" type="email" autoComplete="email" maxLength={254} required value={values.email} onChange={(e) => updateField('email', e.target.value)} placeholder="you@company.com" className="form-field" />
         </div>
         <div>
           <label htmlFor="company" className="mb-2 block text-xs font-medium text-slate-300">Company / organisation</label>
-          <input id="company" name="company" type="text" autoComplete="organization" value={values.company} onChange={(e) => updateField('company', e.target.value)} placeholder="Organisation name" className="form-field" />
+          <input id="company" name="company" type="text" autoComplete="organization" maxLength={120} value={values.company} onChange={(e) => updateField('company', e.target.value)} placeholder="Organisation name" className="form-field" />
+        </div>
+        <div>
+          <label htmlFor="serviceInterest" className="mb-2 block text-xs font-medium text-slate-300">What would you like to discuss?</label>
+          <select id="serviceInterest" name="serviceInterest" value={values.serviceInterest} onChange={(e) => updateField('serviceInterest', e.target.value)} className="form-field">
+            <option value="">Select an area (optional)</option>
+            <option value="Software and application development">Software and application development</option>
+            <option value="ICT systems integration">ICT systems integration</option>
+            <option value="Cloud and digital infrastructure">Cloud and digital infrastructure</option>
+            <option value="Data and business intelligence">Data and business intelligence</option>
+            <option value="IoT and connected asset solutions">IoT and connected asset solutions</option>
+            <option value="ICT consulting and implementation">ICT consulting and implementation</option>
+            <option value="Industry product or pilot collaboration">Industry product or pilot collaboration</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="projectDetails" className="mb-2 block text-xs font-medium text-slate-300">Briefly describe your requirement</label>
+          <textarea id="projectDetails" name="projectDetails" rows={4} maxLength={2000} value={values.projectDetails} onChange={(e) => updateField('projectDetails', e.target.value)} placeholder="What are you trying to achieve?" className="form-field resize-y" />
         </div>
         <button type="submit" disabled={isDisabled} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-50">
           {status === 'loading' ? <><LoaderCircle className="h-4 w-4 animate-spin" /> Sending enquiry</> : <>Send partnership enquiry <ArrowRight className="h-4 w-4" /></>}
