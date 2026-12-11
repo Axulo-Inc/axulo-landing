@@ -357,7 +357,7 @@ export default function Home() {
         <div className="section-shell flex flex-col gap-10 py-12 md:flex-row md:items-end md:justify-between">
           <div>
             <a href="#top" className="text-lg font-semibold tracking-[0.12em] text-white">AXULO<span className="text-blue-400">.</span></a>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">ICT systems, software and digital intelligence connecting assets, people and industries.</p>
+            <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">Building systems that connect assets, people and industries.</p>
             <p className="mt-4 text-xs text-slate-600">Mahikeng, North West, South Africa</p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
@@ -371,7 +371,7 @@ export default function Home() {
         </div>
         <div className="section-shell flex flex-col gap-2 border-t border-white/[0.06] py-5 text-xs text-slate-600 sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} Axulo Technologies (Pty) Ltd. All rights reserved.</span>
-          <span>Built for execution. Powered by intelligence.</span>
+          <span>INTELLIGENCE TRACKS PROGRESS.  |  TRACK · ANALYSE · OPTIMIZE</span>
         </div>
       </footer>
 
