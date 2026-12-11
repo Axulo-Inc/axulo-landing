@@ -1,34 +1,107 @@
 import HeroSection from '@/components/HeroSection';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
-import { CheckCircle2, GaugeCircle, LockKeyhole, Network, Rocket, Sparkles } from 'lucide-react';
+import {
+  Activity,
+  ArrowUpRight,
+  Boxes,
+  Building2,
+  Check,
+  CloudSun,
+  Compass,
+  Cpu,
+  Factory,
+  Globe2,
+  Layers3,
+  RadioTower,
+  ShieldCheck,
+  Truck,
+  Workflow,
+} from 'lucide-react';
 import { siteConfig } from '@/lib/site';
 
-const features = [
+const challenges = [
   {
-    icon: GaugeCircle,
-    title: 'Ultra-fast inference routing',
+    number: '01',
+    title: 'Fragmented operations',
     description:
-      'Route workloads across optimized compute tiers with latency-aware orchestration and intelligent failover.',
+      'Asset, fleet and operational data sit across disconnected tools. Teams spend time reconciling information instead of acting on it.',
+    icon: Boxes,
   },
   {
-    icon: LockKeyhole,
-    title: 'Security-first architecture',
+    number: '02',
+    title: 'Limited real-time visibility',
     description:
-      'Runtime policy controls, encrypted transport, and audit-ready workflows built for regulated environments.',
+      'When people cannot see where assets are or what is changing, small exceptions can become expensive operational problems.',
+    icon: RadioTower,
   },
   {
-    icon: Network,
-    title: 'Composable system mesh',
+    number: '03',
+    title: 'Reactive decisions',
     description:
-      'Connect data sources, models, and agents with predictable pipelines and production-grade observability.',
+      'Without a reliable view of operational patterns, teams often respond after delays, losses and disruptions have already occurred.',
+    icon: Activity,
   },
 ];
 
-const benefits = [
-  'Dedicated implementation support',
-  'Architecture review with Axulo engineers',
-  'Priority access to new platform releases',
-  'Deployment guides for teams and enterprise environments',
+const layers = [
+  {
+    number: '01',
+    title: 'Connect',
+    description:
+      'Bring together device telemetry, location data, operational records and external information through practical integrations.',
+    icon: RadioTower,
+  },
+  {
+    number: '02',
+    title: 'Understand',
+    description:
+      'Turn connected data into a usable operational picture with analytics, anomaly detection and decision support.',
+    icon: Cpu,
+  },
+  {
+    number: '03',
+    title: 'Act',
+    description:
+      'Put intelligence to work through alerts, workflows, reporting and tools that help teams respond with clarity.',
+    icon: Workflow,
+  },
+];
+
+const industries = [
+  {
+    id: 'mining',
+    title: 'Mining & road freight',
+    status: 'Active development focus',
+    description:
+      'Fleet visibility and fuel intelligence for road freight operations, including vehicle location, driving events, idling patterns and fuel-loss indicators.',
+    icon: Truck,
+    tags: ['Fleet visibility', 'Fuel analytics', 'Operational insight'],
+  },
+  {
+    id: 'aviation',
+    title: 'Aviation & travel',
+    status: 'Product development',
+    description:
+      'Nomad explores connected travel-asset visibility, combining location technologies and digital identification for a more informed travel experience.',
+    icon: Compass,
+    tags: ['Asset visibility', 'Connected travel', 'Digital identification'],
+  },
+  {
+    id: 'infrastructure',
+    title: 'Infrastructure & climate',
+    status: 'Applied research',
+    description:
+      'TerraGuard AI is being developed around Earth observation and climate-risk intelligence to support disaster preparedness and infrastructure resilience.',
+    icon: CloudSun,
+    tags: ['Earth observation', 'Climate risk', 'Decision support'],
+  },
+];
+
+const principles = [
+  'Built around real operational problems',
+  'Designed to integrate with existing systems',
+  'Data-led decisions with human oversight',
+  'Developed with partners and end users',
 ];
 
 export default function Home() {
@@ -37,109 +110,205 @@ export default function Home() {
     '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
-    sameAs: ['https://github.com/Axulo-Inc'],
+    email: siteConfig.email,
     description: siteConfig.description,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Mahikeng',
+      addressRegion: 'North West',
+      addressCountry: 'ZA',
+    },
+    sameAs: ['https://github.com/Axulo-Inc'],
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="min-h-screen overflow-hidden bg-[#080f18] text-white">
       <HeroSection />
 
       <main>
-        <section id="features" className="mx-auto max-w-6xl px-6 py-20">
-          <div className="mx-auto mb-12 max-w-2xl text-center">
-            <p className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">
-              <Sparkles className="mr-2 h-3.5 w-3.5" />
-              Platform capabilities
-            </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
-              Built for high-assurance AI and decentralized systems
+        <section id="problem" className="section-shell py-24 md:py-32">
+          <div className="section-heading">
+            <p className="eyebrow">The operational challenge</p>
+            <h2 className="section-title">
+              Complex industries need <span className="text-blue-300">connected intelligence.</span>
             </h2>
-            <p className="mt-3 text-slate-600">
-              Axulo combines speed, control, and resilience so your team can ship faster without sacrificing governance.
+            <p className="section-copy">
+              Assets move across sites, roads and borders. Yet the information used to manage them is
+              often scattered across separate systems, teams and service providers.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {features.map((feature) => {
-              const Icon = feature.icon;
+          <div className="mt-14 grid gap-4 md:grid-cols-3">
+            {challenges.map((item) => {
+              const Icon = item.icon;
               return (
-                <article
-                  key={feature.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <Icon className="h-8 w-8 text-blue-600" />
-                  <h3 className="mt-4 text-lg font-semibold text-slate-900">{feature.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
+                <article key={item.number} className="surface-card group">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs tracking-widest text-blue-300">{item.number}</span>
+                    <Icon className="h-5 w-5 text-blue-300 transition-transform group-hover:-translate-y-1" />
+                  </div>
+                  <h3 className="mt-9 text-xl font-semibold tracking-tight">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-400">{item.description}</p>
                 </article>
               );
             })}
           </div>
         </section>
 
-        <section id="waitlist" className="border-y border-slate-200 bg-white py-20">
-          <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:items-start">
-            <div>
-              <p className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-700">
-                <Rocket className="mr-2 h-3.5 w-3.5" />
-                Launch with confidence
+        <section id="network" className="border-y border-white/[0.07] bg-[#0b1521] py-24 md:py-32">
+          <div className="section-shell">
+            <div className="section-heading">
+              <p className="eyebrow">The Axulo intelligence network</p>
+              <h2 className="section-title">One connected view. <span className="text-blue-300">Three working layers.</span></h2>
+              <p className="section-copy">
+                Axulo develops connected systems that move information from source data to operational
+                understanding and practical action.
               </p>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
-                Get early access to Axulo
-              </h2>
-              <p className="mt-4 text-slate-600">
-                We partner with product and platform teams to move from prototype to production quickly.
-              </p>
+            </div>
 
-              <ul className="mt-6 space-y-3">
-                {benefits.map((item) => (
-                  <li key={item} className="flex items-start text-sm text-slate-700">
-                    <CheckCircle2 className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                    <span>{item}</span>
+            <div className="mt-16 grid gap-0 md:grid-cols-3">
+              {layers.map((layer, index) => {
+                const Icon = layer.icon;
+                return (
+                  <article key={layer.number} className="relative border-t border-white/10 py-8 md:border-l md:border-t-0 md:px-8 first:md:border-l-0 first:md:pl-0 last:md:pr-0">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs tracking-widest text-blue-300">LAYER {layer.number}</span>
+                      <Icon className="h-6 w-6 text-blue-300" />
+                    </div>
+                    <h3 className="mt-8 text-2xl font-semibold">{layer.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-400">{layer.description}</p>
+                    {index < 2 && <div className="mt-8 hidden h-px w-12 bg-blue-400/60 md:block" />}
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-7 text-xs text-slate-400">
+              {['Integration-ready architecture', 'Security-conscious design', 'Human-centred decisions'].map((item) => (
+                <span key={item} className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-blue-300" />{item}</span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="capabilities" className="section-shell py-24 md:py-32">
+          <div className="section-heading">
+            <p className="eyebrow">Where we are building</p>
+            <h2 className="section-title">Technology shaped around <span className="text-blue-300">real-world industries.</span></h2>
+            <p className="section-copy">
+              Our portfolio applies connected data, intelligent analysis and digital tools to practical
+              challenges across asset-intensive environments.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+            {industries.map((industry) => {
+              const Icon = industry.icon;
+              return (
+                <article id={industry.id} key={industry.id} className="industry-card">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="icon-tile"><Icon className="h-5 w-5" /></div>
+                    <span className="rounded-full border border-blue-300/20 bg-blue-300/[0.07] px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-blue-200">{industry.status}</span>
+                  </div>
+                  <h3 className="mt-8 text-xl font-semibold">{industry.title}</h3>
+                  <p className="mt-3 min-h-28 text-sm leading-7 text-slate-400">{industry.description}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {industry.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="vision" className="border-y border-white/[0.07] bg-[#0b1521] py-24 md:py-32">
+          <div className="section-shell grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div>
+              <p className="eyebrow">The Axulo vision</p>
+              <h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl">
+                Make every asset and operation part of a <span className="text-blue-300">more intelligent system.</span>
+              </h2>
+              <p className="mt-6 max-w-xl text-base leading-8 text-slate-400">
+                We are building practical technology that helps organisations see what is happening,
+                understand what matters and make better-informed decisions across the physical world.
+              </p>
+              <a href="#connect" className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-blue-200 transition hover:text-white">
+                Build with Axulo <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+
+            <div className="rounded-3xl border border-white/10 bg-[#0d1b2a] p-7 md:p-9">
+              <div className="flex items-center gap-3 border-b border-white/10 pb-6">
+                <div className="icon-tile"><ShieldCheck className="h-5 w-5" /></div>
+                <div>
+                  <p className="font-semibold">Our operating principles</p>
+                  <p className="mt-1 text-xs text-slate-500">How we approach every solution</p>
+                </div>
+              </div>
+              <ul className="mt-6 space-y-5">
+                {principles.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-slate-300">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" />{item}
                   </li>
                 ))}
               </ul>
             </div>
+          </div>
+        </section>
 
+        <section id="connect" className="section-shell py-24 md:py-32">
+          <div className="mb-14 max-w-2xl">
+            <p className="eyebrow">Start a conversation</p>
+            <h2 className="section-title mt-5">Have an operational challenge worth solving?</h2>
+            <p className="section-copy">
+              We are interested in conversations with industry operators, technology partners,
+              infrastructure teams and organisations exploring a pilot or collaboration.
+            </p>
+          </div>
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+            <div className="space-y-7">
+              <div className="flex gap-4">
+                <div className="icon-tile"><Building2 className="h-5 w-5" /></div>
+                <div><h3 className="font-semibold">Partnerships & pilots</h3><p className="mt-1 text-sm leading-6 text-slate-400">Discuss an operational problem, pilot opportunity or technology collaboration.</p></div>
+              </div>
+              <div className="flex gap-4">
+                <div className="icon-tile"><Globe2 className="h-5 w-5" /></div>
+                <div><h3 className="font-semibold">Based in South Africa</h3><p className="mt-1 text-sm leading-6 text-slate-400">Mahikeng, North West. Building solutions for local and international opportunities.</p></div>
+              </div>
+              <div className="flex gap-4">
+                <div className="icon-tile"><Factory className="h-5 w-5" /></div>
+                <div><h3 className="font-semibold">Industry-led development</h3><p className="mt-1 text-sm leading-6 text-slate-400">We value direct input from the people who operate, maintain and manage assets.</p></div>
+              </div>
+              <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2 text-sm text-blue-200 hover:text-white">{siteConfig.email}<ArrowUpRight className="h-4 w-4" /></a>
+            </div>
             <LeadCaptureForm />
           </div>
         </section>
       </main>
 
-      <footer id="contact" className="bg-slate-950 py-12 text-slate-300">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between">
+      <footer id="contact" className="border-t border-white/[0.08] bg-[#060b12]">
+        <div className="section-shell flex flex-col gap-10 py-12 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-lg font-bold text-white">Axulo Technologies</p>
-            <p className="mt-2 text-sm text-slate-400">Secure infrastructure for decentralized intelligence.</p>
+            <a href="#top" className="text-lg font-semibold tracking-[0.12em] text-white">AXULO<span className="text-blue-400">.</span></a>
+            <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">Intelligence systems connecting assets, people and industries.</p>
+            <p className="mt-4 text-xs text-slate-600">Mahikeng, North West, South Africa</p>
           </div>
-
-          <div className="flex flex-wrap gap-5 text-sm">
-            <a href="#waitlist" className="transition hover:text-white">
-              Join waitlist
-            </a>
-            <a
-              href="https://github.com/Axulo-Inc"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition hover:text-white"
-            >
-              GitHub
-            </a>
-            <a href="mailto:hello@axulo.com" className="transition hover:text-white">
-              hello@axulo.com
-            </a>
+          <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
+            <a href="#network" className="hover:text-white">Network</a>
+            <a href="#capabilities" className="hover:text-white">Capabilities</a>
+            <a href="#vision" className="hover:text-white">Vision</a>
+            <a href="#connect" className="hover:text-white">Connect</a>
+            <a href="https://github.com/Axulo-Inc" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
+            <a href="https://www.tiktok.com/@axulo" target="_blank" rel="noopener noreferrer" className="hover:text-white">TikTok</a>
           </div>
         </div>
-
-        <div className="mx-auto mt-8 max-w-6xl border-t border-white/10 px-6 pt-6 text-xs text-slate-500">
-          © {new Date().getFullYear()} Axulo Technologies Inc. All rights reserved.
+        <div className="section-shell flex flex-col gap-2 border-t border-white/[0.06] py-5 text-xs text-slate-600 sm:flex-row sm:justify-between">
+          <span>© {new Date().getFullYear()} Axulo Technologies (Pty) Ltd. All rights reserved.</span>
+          <span>Built for execution. Powered by intelligence.</span>
         </div>
       </footer>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );
 }
