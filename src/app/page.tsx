@@ -366,7 +366,6 @@ export default function Home() {
             <a href="#vision" className="hover:text-white">Vision</a>
             <a href="#connect" className="hover:text-white">Connect</a>
             <a href="https://github.com/Axulo-Inc" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
-            <a href="https://www.tiktok.com/@axulo" target="_blank" rel="noopener noreferrer" className="hover:text-white">TikTok</a>
           </div>
         </div>
         <div className="section-shell flex flex-col gap-2 border-t border-white/[0.06] py-5 text-xs text-slate-600 sm:flex-row sm:justify-between">
