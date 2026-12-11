@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     locale: 'en_ZA',
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Production-ready decentralized intelligence`,
+    title: `${siteConfig.name} | ICT Systems, Software & Digital Solutions`,
     description: siteConfig.description,
     images: [
       {
