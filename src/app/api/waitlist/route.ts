@@ -6,7 +6,7 @@ const waitlistApiKey = process.env.WAITLIST_ENDPOINT_API_KEY;
 export async function POST(req: Request) {
   try {
     const body: unknown = await req.json();
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return NextResponse.json({ error: 'Please provide a valid enquiry.' }, { status: 400 });
     }
 
@@ -14,12 +14,14 @@ export async function POST(req: Request) {
     const fullName = typeof input.fullName === 'string' ? input.fullName.trim() : '';
     const email = typeof input.email === 'string' ? input.email.trim() : '';
     const company = typeof input.company === 'string' ? input.company.trim() : '';
+    const serviceInterest = typeof input.serviceInterest === 'string' ? input.serviceInterest.trim() : '';
+    const projectDetails = typeof input.projectDetails === 'string' ? input.projectDetails.trim() : '';
 
     if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Please provide a valid email address.' }, { status: 400 });
     }
-    if (fullName.length > 120 || company.length > 120) {
-      return NextResponse.json({ error: 'Please keep your name and organisation under 120 characters.' }, { status: 400 });
+    if (fullName.length > 120 || company.length > 120 || serviceInterest.length > 120 || projectDetails.length > 2000) {
+      return NextResponse.json({ error: 'Some enquiry fields exceed the permitted length.' }, { status: 400 });
     }
 
     if (!waitlistEndpoint) {
@@ -33,6 +35,8 @@ export async function POST(req: Request) {
       fullName,
       email,
       company,
+      serviceInterest,
+      projectDetails,
       source: 'axulo-landing',
       capturedAt: new Date().toISOString(),
     };
