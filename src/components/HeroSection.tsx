@@ -7,7 +7,8 @@ import SystemVisual from '@/components/SystemVisual';
 const navigation = [
   { label: 'Problem', href: '#problem' },
   { label: 'Network', href: '#network' },
-  { label: 'ICT Services', href: '#services' },\n  { label: 'Industries', href: '#industries' },
+  { label: 'ICT Services', href: '#services' },
+  { label: 'Industries', href: '#industries' },
   { label: 'Vision', href: '#vision' },
 ];
 
