@@ -30,21 +30,21 @@ export default function HeroSection() {
       <div className="section-shell grid gap-14 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, ease: 'easeOut' }}>
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-300/[0.07] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-200">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-300" /> African industrial technology
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-300" /> ICT systems & digital solutions
           </p>
           <h1 className="max-w-3xl text-[clamp(2.8rem,6vw,5.4rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
-            Intelligence for the <span className="text-blue-300">physical world.</span>
+            ICT that connects <span className="text-blue-300">industry and intelligence.</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-8 text-slate-400 md:text-lg">
-            Axulo connects assets, data and operations to help organisations see what is happening,
-            understand what matters and make better-informed decisions.
+            Axulo develops software, integrates ICT systems and builds connected digital solutions for organisations
+            operating across mining, aviation, infrastructure and other industries.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#connect" className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-400">Partner with Axulo <ArrowRight className="h-4 w-4" /></a>
             <a href="#network" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/[0.04]">Explore our approach <ArrowDown className="h-4 w-4" /></a>
           </div>
           <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6 text-xs text-slate-500">
-            <span>MINING & ROAD FREIGHT</span><span>AVIATION & TRAVEL</span><span>INFRASTRUCTURE</span>
+            <span>SOFTWARE & DIGITAL PLATFORMS</span><span>ICT SYSTEMS INTEGRATION</span><span>INDUSTRY SOLUTIONS</span>
           </div>
         </motion.div>
 
