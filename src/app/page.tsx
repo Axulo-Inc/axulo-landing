@@ -9,6 +9,10 @@ import {
   CloudSun,
   Compass,
   Cpu,
+  Cable,
+  Cloud,
+  Code2,
+  Database,
   Factory,
   Globe2,
   RadioTower,
@@ -63,6 +67,45 @@ const layers = [
     description:
       'Support implementation with useful workflows, reporting, alerts and technology that fits how teams work.',
     icon: Workflow,
+  },
+];
+
+const services = [
+  {
+    title: 'Software & application development',
+    description: 'Design and build web applications, business platforms and tailored software that support defined user and organisational needs.',
+    icon: Code2,
+    tags: ['Web applications', 'Business software', 'Digital products'],
+  },
+  {
+    title: 'ICT systems integration',
+    description: 'Connect existing platforms, business applications, devices and data sources so information can move between systems more effectively.',
+    icon: Cable,
+    tags: ['API integration', 'System connectivity', 'Interoperability'],
+  },
+  {
+    title: 'Cloud & digital infrastructure',
+    description: 'Plan and implement fit-for-purpose cloud environments, hosting foundations and infrastructure components for digital services.',
+    icon: Cloud,
+    tags: ['Cloud architecture', 'Hosting', 'Infrastructure'],
+  },
+  {
+    title: 'Data & business intelligence',
+    description: 'Structure operational information and develop dashboards, reporting and analytics that support clearer business decisions.',
+    icon: Database,
+    tags: ['Data integration', 'Dashboards', 'Analytics'],
+  },
+  {
+    title: 'IoT & connected asset solutions',
+    description: 'Bring together connected devices, telemetry and location technologies to improve visibility of physical assets and operations.',
+    icon: RadioTower,
+    tags: ['IoT integration', 'Telemetry', 'Asset visibility'],
+  },
+  {
+    title: 'ICT consulting & implementation',
+    description: 'Translate business requirements into technology plans, solution designs and implementation activities with practical delivery focus.',
+    icon: Workflow,
+    tags: ['Solution design', 'Technology advisory', 'Implementation'],
   },
 ];
 
@@ -190,10 +233,36 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="capabilities" className="section-shell py-24 md:py-32">
+        <section id="services" className="section-shell py-24 md:py-32">
           <div className="section-heading">
-            <p className="eyebrow">Industry applications</p>
-            <h2 className="section-title">ICT capabilities applied to <span className="text-blue-300">industry-specific challenges.</span></h2>
+            <p className="eyebrow">Core ICT services</p>
+            <h2 className="section-title">The technology capabilities behind <span className="text-blue-300">the solution.</span></h2>
+            <p className="section-copy">
+              ICT is our primary business. We bring software, systems, infrastructure and data capabilities
+              together to design and implement technology around specific business requirements.
+            </p>
+          </div>
+          <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {services.map((service) => {
+              const Icon = service.icon;
+              return (
+                <article key={service.title} className="surface-card group">
+                  <div className="icon-tile"><Icon className="h-5 w-5" /></div>
+                  <h3 className="mt-6 text-lg font-semibold tracking-tight">{service.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-400">{service.description}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {service.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="industries" className="section-shell py-24 md:py-32">
+          <div className="section-heading">
+            <p className="eyebrow">Industry focus</p>
+            <h2 className="section-title">ICT solutions for <span className="text-blue-300">industry-specific challenges.</span></h2>
             <p className="section-copy">
               We apply ICT, software and systems integration across sectors where reliable information and connected operations matter.
             </p>
@@ -293,7 +362,7 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
             <a href="#network" className="hover:text-white">Network</a>
-            <a href="#capabilities" className="hover:text-white">Capabilities</a>
+            <a href="#services" className="hover:text-white">ICT Services</a>\n            <a href="#industries" className="hover:text-white">Industries</a>
             <a href="#vision" className="hover:text-white">Vision</a>
             <a href="#connect" className="hover:text-white">Connect</a>
             <a href="https://github.com/Axulo-Inc" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
