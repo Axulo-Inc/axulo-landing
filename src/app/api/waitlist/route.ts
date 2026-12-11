@@ -1,42 +1,41 @@
 import { NextResponse } from 'next/server';
-import { z } from 'zod';
-
-const WaitlistLeadSchema = z.object({
-  fullName: z.string().trim().max(120).optional().default(''),
-  email: z.string().trim().email(),
-  company: z.string().trim().max(120).optional().default(''),
-});
 
 const waitlistEndpoint = process.env.WAITLIST_ENDPOINT_URL;
 const waitlistApiKey = process.env.WAITLIST_ENDPOINT_API_KEY;
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const parsed = WaitlistLeadSchema.safeParse(body);
+    const body: unknown = await req.json();
+    if (!body || typeof body !== 'object') {
+      return NextResponse.json({ error: 'Please provide a valid enquiry.' }, { status: 400 });
+    }
 
-    if (!parsed.success) {
+    const input = body as Record<string, unknown>;
+    const fullName = typeof input.fullName === 'string' ? input.fullName.trim() : '';
+    const email = typeof input.email === 'string' ? input.email.trim() : '';
+    const company = typeof input.company === 'string' ? input.company.trim() : '';
+
+    if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json({ error: 'Please provide a valid email address.' }, { status: 400 });
+    }
+    if (fullName.length > 120 || company.length > 120) {
+      return NextResponse.json({ error: 'Please keep your name and organisation under 120 characters.' }, { status: 400 });
+    }
+
+    if (!waitlistEndpoint) {
       return NextResponse.json(
-        { error: 'Please provide a valid email address.' },
-        { status: 400 },
+        { error: 'Enquiry submission is not configured yet. Please email Axulotech@outlook.com.' },
+        { status: 503 },
       );
     }
 
     const lead = {
-      ...parsed.data,
+      fullName,
+      email,
+      company,
       source: 'axulo-landing',
       capturedAt: new Date().toISOString(),
     };
-
-    if (!waitlistEndpoint) {
-      return NextResponse.json(
-        {
-          error:
-            'Waitlist endpoint is not configured. Set WAITLIST_ENDPOINT_URL in environment variables.',
-        },
-        { status: 503 },
-      );
-    }
 
     const forwardResponse = await fetch(waitlistEndpoint, {
       method: 'POST',
@@ -49,22 +48,12 @@ export async function POST(req: Request) {
     });
 
     if (!forwardResponse.ok) {
-      const responseText = await forwardResponse.text();
-      return NextResponse.json(
-        {
-          error: 'Lead endpoint rejected the request.',
-          details: responseText.slice(0, 300),
-        },
-        { status: 502 },
-      );
+      return NextResponse.json({ error: 'We could not submit your enquiry. Please email Axulotech@outlook.com.' }, { status: 502 });
     }
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('waitlist submit failed', error);
-    return NextResponse.json(
-      { error: 'Unexpected error while processing your request.' },
-      { status: 500 },
-    );
+    console.error('partnership enquiry failed', error);
+    return NextResponse.json({ error: 'Unexpected error while processing your enquiry.' }, { status: 500 });
   }
 }
