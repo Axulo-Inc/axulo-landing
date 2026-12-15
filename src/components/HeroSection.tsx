@@ -9,7 +9,8 @@ const navigation = [
   { label: 'Approach', href: '#network' },
   { label: 'ICT Services', href: '#services' },
   { label: 'Industries', href: '#industries' },
-  { label: 'Vision', href: '#vision' },
+  { label: 'Fleet Intelligence', href: '#fleet-intelligence' },
+  { label: 'Development Stage', href: '#stage' },
 ];
 
 function AxuloWordmark() {
@@ -48,12 +49,11 @@ export default function HeroSection() {
             ICT systems that connect assets, people and industries.
           </p>
           <p className="mt-4 max-w-xl text-base leading-8 text-slate-400">
-            Axulo develops software, integrates digital systems and applies data and connected technologies to real business
-            and operational challenges across mining, aviation, infrastructure and other industries.
+            Axulo is an ICT company building software and connecting digital systems across industries. Our current primary product focus is fleet fuel intelligence for road freight, alongside early-stage research in travel-asset visibility and climate-risk intelligence.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#connect" className="inline-flex items-center gap-2 rounded-full bg-[#0072CE] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500">Work with Axulo <ArrowRight className="h-4 w-4" /></a>
-            <a href="#services" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/[0.04]">Explore ICT services <ArrowDown className="h-4 w-4" /></a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfef7oIh4iIDa2VXK5KsezyGsNDXLKHpnIg2SgVqgLLjzZCSw/viewform" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/[0.04]">Take the 4-minute survey <ArrowUpRight className="h-4 w-4" /></a>
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 pt-6 text-[10px] font-semibold tracking-[0.2em] text-slate-400">
             <span>TRACK</span><span className="text-[#0072CE]">•</span><span>ANALYSE</span><span className="text-[#0072CE]">•</span><span>OPTIMIZE</span>
