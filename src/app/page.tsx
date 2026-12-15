@@ -115,7 +115,7 @@ const industries = [
     title: 'Mining & road freight',
     status: 'Active development focus',
     description:
-      'Axulo's primary product-development focus: software for truck owners to review vehicle location, speed, idling and fuel patterns, and investigate potential fuel losses.',
+      "Axulo's primary product-development focus: software for truck owners to review vehicle location, speed, idling and fuel patterns, and investigate potential fuel losses.",
     icon: Truck,
     tags: ['Fleet visibility', 'Fuel analytics', 'Operational insight'],
   },
@@ -203,7 +203,7 @@ export default function Home() {
               <p className="eyebrow">Our ICT approach</p>
               <h2 className="section-title">From technology foundations to <span className="text-blue-300">operational outcomes.</span></h2>
               <p className="section-copy">
-                Axulo's core business is ICT: developing software, integrating systems and applying data technologies to solve
+                Axulo&apos;s core business is ICT: developing software, integrating systems and applying data technologies to solve
                 specific business and operational challenges.
               </p>
             </div>
@@ -288,14 +288,13 @@ export default function Home() {
           </div>
         </section>
 
-
         <section id="fleet-intelligence" className="border-y border-white/[0.07] bg-[#0b1521] py-24 md:py-32">
           <div className="section-shell">
             <div className="section-heading">
               <p className="eyebrow">Current product focus · Fleet intelligence</p>
               <h2 className="section-title">Know where your <span className="text-blue-300">fuel goes.</span></h2>
               <p className="section-copy">
-                Fleet fuel monitoring is Axulo's current primary product focus. We are developing software to help truck owners
+                Fleet fuel monitoring is Axulo&apos;s current primary product focus. We are developing software to help truck owners
                 understand vehicle use, identify unusual fuel patterns and investigate possible losses earlier.
               </p>
             </div>
@@ -319,7 +318,7 @@ export default function Home() {
             <div className="mt-8 rounded-2xl border border-blue-300/20 bg-blue-300/[0.05] p-6 md:flex md:items-center md:justify-between md:gap-8">
               <div>
                 <p className="text-sm font-semibold text-white">Help shape the fleet product</p>
-                <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-400">We are gathering input from truck owners, drivers and diesel bay workers in North West. The survey takes approximately four minutes; responses are kept private and findings are shared in grouped form, not under respondents' names.</p>
+                <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-400">We are gathering input from truck owners, drivers and diesel bay workers in North West. The survey takes approximately four minutes; responses are kept private and findings are shared in grouped form, not under respondents&apos; names.</p>
               </div>
               <a href="https://docs.google.com/forms/d/e/1FAIpQLSfef7oIh4iIDa2VXK5KsezyGsNDXLKHpnIg2SgVqgLLjzZCSw/viewform" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0072CE] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 md:mt-0">Take the 4-minute survey <ArrowUpRight className="h-4 w-4" /></a>
             </div>
@@ -330,7 +329,7 @@ export default function Home() {
           <div className="section-heading">
             <p className="eyebrow">Development stage</p>
             <h2 className="section-title">Early stage, <span className="text-blue-300">built on evidence.</span></h2>
-            <p className="section-copy">Axulo is developing and validating its solutions. We distinguish planned work from completed capability and do not claim customer results or fuel savings before they have been measured.</p>
+            <p className="section-copy">Axulo is developing and validating its solutions before wider deployment.</p>
           </div>
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             <article className="surface-card">
@@ -400,7 +399,7 @@ export default function Home() {
             <div className="space-y-7">
               <div className="flex gap-4">
                 <div className="icon-tile"><Building2 className="h-5 w-5" /></div>
-                <div><h3 className="font-semibold">Partnerships & pilots</h3><p className="mt-1 text-sm leading-6 text-slate-400">Explore software, ICT integration, digital transformation or a collaborative pilot.</p></div>
+                <div><h3 className="font-semibold">Partnerships &amp; pilots</h3><p className="mt-1 text-sm leading-6 text-slate-400">Explore software, ICT integration, digital transformation or a collaborative pilot.</p></div>
               </div>
               <div className="flex gap-4">
                 <div className="icon-tile"><Globe2 className="h-5 w-5" /></div>
@@ -410,7 +409,11 @@ export default function Home() {
                 <div className="icon-tile"><Factory className="h-5 w-5" /></div>
                 <div><h3 className="font-semibold">ICT built around industry</h3><p className="mt-1 text-sm leading-6 text-slate-400">We work from real user needs, business processes and sector-specific requirements.</p></div>
               </div>
-              <div className="space-y-3">\n                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfef7oIh4iIDa2VXK5KsezyGsNDXLKHpnIg2SgVqgLLjzZCSw/viewform" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-200 hover:text-white">Take the 4-minute fleet survey <ArrowUpRight className="h-4 w-4" /></a><br />\n                <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2 text-sm text-blue-200 hover:text-white">{siteConfig.email}<ArrowUpRight className="h-4 w-4" /></a>\n              </div>
+              <div className="space-y-3">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfef7oIh4iIDa2VXK5KsezyGsNDXLKHpnIg2SgVqgLLjzZCSw/viewform" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-200 hover:text-white">Take the 4-minute fleet survey <ArrowUpRight className="h-4 w-4" /></a>
+                <br />
+                <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2 text-sm text-blue-200 hover:text-white">{siteConfig.email}<ArrowUpRight className="h-4 w-4" /></a>
+              </div>
             </div>
             <LeadCaptureForm />
           </div>
