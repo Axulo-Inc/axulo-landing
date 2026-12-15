@@ -319,7 +319,7 @@ export default function Home() {
             <div className="mt-8 rounded-2xl border border-blue-300/20 bg-blue-300/[0.05] p-6 md:flex md:items-center md:justify-between md:gap-8">
               <div>
                 <p className="text-sm font-semibold text-white">Help shape the fleet product</p>
-                <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-400">We are gathering input from truck owners, drivers and diesel bay workers in North West. The short survey takes approximately four minutes.</p>
+                <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-400">We are gathering input from truck owners, drivers and diesel bay workers in North West. The survey takes approximately four minutes; responses are kept private and findings are shared in grouped form, not under respondents' names.</p>
               </div>
               <a href="https://docs.google.com/forms/d/e/1FAIpQLSfef7oIh4iIDa2VXK5KsezyGsNDXLKHpnIg2SgVqgLLjzZCSw/viewform" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0072CE] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 md:mt-0">Take the 4-minute survey <ArrowUpRight className="h-4 w-4" /></a>
             </div>
@@ -336,7 +336,7 @@ export default function Home() {
             <article className="surface-card">
               <p className="font-mono text-xs tracking-widest text-blue-300">NOW</p>
               <h3 className="mt-5 text-xl font-semibold">Customer research</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-400">Research with truck owners, drivers and diesel bay workers in North West, alongside development of a working prototype.</p>
+              <p className="mt-3 text-sm leading-7 text-slate-400">Customer research with truck owners, drivers and diesel bay workers in North West, alongside development of a working prototype. Axulo has no customers yet.</p>
             </article>
             <article className="surface-card">
               <p className="font-mono text-xs tracking-widest text-blue-300">NEXT</p>
